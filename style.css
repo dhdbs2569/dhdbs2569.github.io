@@ -1,0 +1,103 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #AFC5FF;
+    position: relative;
+    min-height: 100vh;
+}
+
+.title {
+    font-size: 60px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    font-weight: 900;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.back img {
+    width: 480px;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.salmon img {
+    width:350px;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.fun img {
+    position: absolute;
+    top: 28%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 200px;
+    height: auto;
+}
+
+.board img {
+    position: absolute;
+    top: 54%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 260px;
+    height: auto;
+}
+
+.triangle img {
+    position: absolute;
+    top: 65%;
+    left: 63%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 300px;
+    height: auto;
+}
+
+.glasses img {
+    position: absolute;
+    top: 50%;
+    right:16%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 200px;
+    height: auto;
+}
+
+.start img {
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 350px;
+    height: auto;
+    cursor: pointer;
+}
+
+.flask img {
+    position: absolute;
+    top: 73%;
+    left: 36%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 220px;
+    height: auto;
+}

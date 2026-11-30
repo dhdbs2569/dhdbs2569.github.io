@@ -1,0 +1,64 @@
+@charset "UTF-8";
+/* 00. 수업에서 사용한 기본 초기화 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+body { font-family: Arial, "Malgun Gothic", sans-serif; color: #222; }
+#wrap { width: 100%; overflow: hidden; }
+
+/* 01. 헤더 : 시안의 어두운 상단 바 */
+.site-header { height: 131px; padding: 22px 40px; background: #FD5959; color: white; }
+.site-header h1 { font-size: 58px; line-height: 1.08; letter-spacing: -2px; }
+.site-header p { margin-top: 2px; font-size: 14px; color: #d2d2d2; }
+
+/* 02. 왼쪽 사이드 메뉴와 오른쪽 콘텐츠 */
+.page-layout { display: flex; align-items: flex-start; }
+.side-nav { width: 180px; min-width: 180px; height: 416px; padding: 29px 9px; background: #b1b1b1; }
+.side-link { display: flex; justify-content: center; align-items: center; width: 100%; height: 202px; background: #898989; color: #ddd; font-size: 15px; }
+.main-content { position: relative; flex: 1; min-width: 0; padding: 46px 47px 64px 22px; }
+.back-panel { position: absolute; top: 22px; right: 20px; bottom: 88px; left: 49px; background: #e8e8e8; }
+.side-tab { position: absolute; top: 81px; right: 16px; width: 28px; height: 124px; background: #999; }
+
+/* 03. 메인 회색 패널 */
+.menu-panel { position: relative; z-index: 1; width: 100%; padding: 30px 27px 62px; background: #d9d9d9; }
+.menu-section h2 { margin-bottom: 16px; font-size: 20px; font-weight: normal; }
+.photo-list { display: flex; justify-content: space-between; gap: 24px; }
+.photo-list li { flex: 1; min-width: 0; }
+.food-card { min-height: 227px; padding: 12px 10px 14px; background: #fff; }
+.food-card img { display: block; width: 100%; aspect-ratio: 1 / 0.93; object-fit: cover; background: #ddd; }
+.card-text { padding-top: 12px; }
+.card-text h3 { font-size: 13px; line-height: 1.4; }
+.card-text p { margin-top: 4px; color: #777; font-size: 11px; line-height: 1.4; }
+.heat-section { margin-top: 162px; }
+
+/* 04. 하단의 겹친 직사각형과 탭 */
+.lower-section { position: relative; margin-top: 0; }
+.lower-top { position: relative; height: 90px; background: #a6a6a6; }
+.lower-top::before { content: ""; position: absolute; top: -42px; left: 57.5%; width: 19%; height: 42px; background: #a6a6a6; }
+.top-tab { position: absolute; right: 6.5%; bottom: 0; display: flex; align-items: center; justify-content: center; width: 198px; height: 47px; background: #c5c1c1; color: #777; font-size: 14px; }
+.lower-body { position: relative; height: 112px; background: #c5c1c1; }
+.lower-tab { position: absolute; left: 20px; bottom: 0; display: flex; align-items: center; justify-content: center; width: 177px; height: 55px; background: #ddd; color: #888; font-size: 14px; }
+.lower-content { min-height: 310px; background: #ddd; }
+
+/* 05. 좁은 화면에서도 카드가 겹치지 않도록 */
+@media (max-width: 760px) {
+  .site-header { height: auto; padding: 24px; }
+  .site-header h1 { font-size: 42px; }
+  .side-nav { width: 125px; min-width: 125px; padding: 20px 8px; }
+  .side-link { height: 160px; font-size: 12px; }
+  .main-content { padding: 35px 18px 45px 15px; }
+  .menu-panel { padding: 24px 16px 40px; }
+  .photo-list { gap: 10px; }
+  .food-card { min-height: 0; padding: 7px; }
+  .card-text h3 { font-size: 11px; }
+  .card-text p { font-size: 10px; }
+  .heat-section { margin-top: 100px; }
+}
+@media (max-width: 520px) {
+  .page-layout { display: block; }
+  .side-nav { width: 100%; height: auto; padding: 10px; }
+  .side-link { width: 100%; height: 45px; }
+  .photo-list { flex-wrap: wrap; }
+  .photo-list li { flex: 0 0 calc(50% - 5px); }
+  .heat-section { margin-top: 70px; }
+}
