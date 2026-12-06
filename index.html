@@ -1,46 +1,144 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<h1 class="title">Salmon Lab!</h1>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salmon Lab | 1</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="lab">
+    <!-- ---------- 공통 UI ---------- -->
+    <div id="wrap">
+      <header>
+        <h1>What a Salmon Lab!</h1>
+        <p>WELCOME TO OUR LABORATORY · 연어 실험실에 온 걸 환영합니다!</p>
+      </header>
 
-<div class="back">
-    <img src="background.png" alt="배경">
-</div>
+      <div id="container">
+        <nav id="snb">
+          <ul>
+            <li><a class="active" href="index.html">01. LAB</a></li>
+            <li><a class="" href="food.html">02. FOOD</a></li>
+            <li><a class="" href="make.html">03. MAKE</a></li>
+          </ul>
+        </nav>
+        <main id="content">
+          <!-- ---------- 공통 UI ---------- -->
 
-<div class="salmon">
-    <img src="Salmon.png" alt="연어">
-</div>
+          <!-- ---------- 콘텐츠 1 : What a Salmon Lab! ---------- -->
+          <section id="intro">
+            <h2>01. INTRODUCTION</h2>
+            <div class="intro">
+              <img src="img/intro.png" alt="연어 일러스트" />
+              <div class="board">
+                <div class="clip"></div>
+                <div class="paper">
+                  <h3>Salmon Lab?</h3>
+                  <p>
+                    제가 가장 좋아하는 음식, 바로 연어입니다! 당신은 연어에 대해
+                    얼마나 잘 알고 계신가요? 아, 잘 모르신다고요? 괜찮습니다.
+                    그래서 저희 Salmon Lab이 당신을 기다리고 있었으니까요!
+                    Salmon Lab에서는 연어가 어디에서 살아가는지, 어떤 요리로
+                    즐길 수 있는지 알아보고 나만의 연어 요리까지 만들어 보는
+                    작고 귀여운 연구소입니다. 한 번 경험해보시겠어요?
+                  </p>
+                  <div class="answer-buttons">
+                    <a href="#habitat" class="answer yes">좋아요! →</a>
+                    <a href="#salmon-alert" class="answer no"
+                      >별로 관심 없어요</a
+                    >
+                    <!-- 연어 연구소 경고창 -->
 
-<div class="fun">
-    <img src="fun.png" alt="말풍선">
-</div>
+                    <div id="salmon-alert" class="lab-alert">
+                      <a href="#intro" class="alert-close">×</a>
 
-<div class="board">
-    <img src="board.png" alt="보드">
-</div>
+                      <h3>⚠ WAIT A MINUTE!</h3>
 
-<div class="triangle">
-    <img src="triangle.png" alt="삼각플라스크">
-</div>
+                      <p>
+                        잠깐! 아직 연어의 매력을 발견하지 못하셨잖아요. 조금만
+                        더 구경하고 가세요!
+                      </p>
 
-<div class="glasses">
-    <img src="glasses.png" alt="돋보기">
-</div>
+                      <a href="#habitat" class="alert-btn">
+                        한 번 구경해 볼게요! →
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- ---------- 콘텐츠 1 : What a Salmon Lab! ---------- -->
 
-<div class="start">
-<a href="index">
-    <img src="start.png" alt="버튼">
-</a>
-</div>
+          <!-- ---------- 콘텐츠 2 : Salmon Food? ---------- -->
+          <section id="habitat">
+            <h2>02. SALMON JOURNEY</h2>
+            <div class="steps">
+              <div class="step">
+                <img src="img/hab_egg.png" alt="" /><strong>EGG</strong>
+              </div>
+              <span class="arrow">→</span>
+              <div class="step">
+                <img src="img/hab_ocean.png" alt="" /><strong>OCEAN</strong>
+              </div>
+              <span class="arrow">→</span>
+              <div class="step">
+                <img src="img/hab_river.png" alt="" /><strong>RIVER</strong>
+              </div>
+            </div>
+            <p class="desc">
+              차가운 강에서 시작되는 연어의 여정. 민물에서 태어난 연어는 드넓은
+              바다로 이동해 성장합니다. 그리고 번식기가 되면 자신이 태어난
+              강으로 다시 돌아와 알을 낳습니다. 이러한 습성을
+              '모천회귀(母川回歸)'라고 합니다.
+            </p>
+          </section>
+          <!-- ---------- 콘텐츠 2 : Salmon Food? ---------- -->
 
-<div class="flask">
-    <img src="flask.png" alt="플라스크">
-</div>
-</body>
+          <!-- ---------- 콘텐츠 3 : Let's Make Salmon! ---------- -->
+          <section>
+            <h2>03. GLOBAL</h2>
+            <p>
+              세계지도 위의 각 지점에 마우스를 올려 주요 시장의 연어 소비량을
+              확인해 보세요.
+            </p>
+            <div class="map">
+              <img src="img/map.png" alt="세계지도 모식도" />
+              <button class="pin" style="left: 15%; top: 27%" aria-label="USA">
+                ●<span>USA</span>
+              </button>
+              <button
+                class="pin"
+                style="left: 26%; top: 76%"
+                aria-label="CHILE"
+              >
+                ●<span>CHILE</span>
+              </button>
+              <button
+                class="pin"
+                style="left: 48%; top: 20%"
+                aria-label="NORWAY"
+              >
+                ●<span>NORWAY</span>
+              </button>
+              <button
+                class="pin"
+                style="left: 83%; top: 38%"
+                aria-label="JAPAN"
+              >
+                ●<span>JAPAN</span>
+              </button>
+            </div>
+            <p class="note">
+              연어는 전 세계에서 사랑받는 식재료입니다. 2024년 대서양 연어의 전
+              세계 소비량은 약 283만 톤으로, 유럽연합과 미국이 전체 소비량의 약
+              67.5%를 차지합니다.
+            </p>
+            <a class="next" href="food.html">NEXT PAGE →</a>
+          </section>
+          <!-- ---------- 콘텐츠 3 : Let's Make Salmon! ---------- -->
+        </main>
+      </div>
+    </div>
+  </body>
 </html>

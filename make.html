@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salmon Lab | 3</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="wrap">
+      <header>
+        <h1>
+          Let’s make Salmon
+          <input type="text" aria-label="요리 이름" placeholder="________" /> !
+        </h1>
+        <p>나만의 연어 요리를 만들고 이름을 붙여보세요!</p>
+      </header>
+      <div id="container">
+        <nav id="snb">
+          <ul>
+            <li><a class="" href="index.html">01. LAB</a></li>
+            <li><a class="" href="food.html">02. FOOD</a></li>
+            <li><a class="active" href="make.html">03. MAKE</a></li>
+          </ul>
+        </nav>
+        <main id="content">
+          <section class="how-to-use">
+            <h2>01. HOW TO USE</h2>
+            <div class="steps">
+              <div class="guide">
+                <strong>01</strong>
+                <p>그릇을 선택하세요</p>
+              </div>
+              <span class="arrow">→</span>
+              <div class="guide">
+                <strong>02</strong>
+                <p>재료를 골라보세요</p>
+              </div>
+              <span class="arrow">→</span>
+              <div class="guide">
+                <strong>03</strong>
+                <p>요리에 이름을 붙여보세요</p>
+              </div>
+            </div>
+            <p class="desc">
+              아래 항목을 선택하면 접시 위에 재료가 나타납니다.
+            </p>
+          </section>
+          <section>
+            <h2>02. YOUR EXPERIMENT</h2>
+            <form class="make-box">
+              <input
+                class="choice"
+                type="radio"
+                name="group0"
+                id="bowl"
+                checked/>
+              <input
+                class="choice"
+                type="radio"
+                name="group0"
+                id="plate"/>
+              <input
+                class="choice"
+                type="radio"
+                name="group1"
+                id="white"
+                checked/>
+              <input
+                class="choice"
+                type="radio"
+                name="group1"
+                id="brown"/>
+              <input
+                class="choice"
+                type="radio"
+                name="group2"
+                id="raw"
+                checked/>
+              <input
+                class="choice"
+                type="radio"
+                name="group2"
+                id="cooked"/>
+              <input
+                class="choice"
+                type="checkbox"
+                name="group3"
+                id="avocado2"
+                checked/>
+              <input
+                class="choice"
+                type="checkbox"
+                name="group3"
+                id="tomato2"
+                checked/>
+              <input
+                class="choice"
+                type="checkbox"
+                name="group3"
+                id="kale"/>
+              <input
+                class="choice"
+                type="checkbox"
+                name="group3"
+                id="asparagus"/>
+              <div class="options">
+                <div class="option-group">
+                  <h3>01. Plating</h3>
+                  <label for="bowl"><span class="check"></span>Bowl</label>
+                  <label for="plate"><span class="check"></span>Plate</label>
+                </div>
+                <div class="option-group">
+                  <h3>02. Base</h3>
+                  <label for="white"
+                    ><span class="check"></span>White Rice</label>
+                    <label for="brown"
+                    ><span class="check"></span>Brown Rice</label>
+                </div>
+                <div class="option-group">
+                  <h3>03. Salmon</h3>
+                  <label for="raw"><span class="check"></span>Raw Salmon</label>
+                  <label for="cooked"><span class="check"></span>Grilled Salmon</label>
+                </div>
+                <div class="option-group">
+                  <h3>04. Toppings</h3>
+                  <label for="avocado2"><span class="check"></span>Avocado</label>
+                  <label for="tomato2"><span class="check"></span>Cherry Tomato</label>
+                  <label for="kale"><span class="check"></span>Kale</label>
+                  <label for="asparagus"><span class="check"></span>Asparagus</label>
+                </div>
+              </div>
+              <div class="preview">
+                <div class="dish">
+                  <div class="bowl-shape"></div>
+                  <div class="plate-shape"></div>
+                  <img
+                    class="layer white"
+                    src="img/white.png"
+                    alt="White Rice"/>
+                    <img
+                    class="layer brown"
+                    src="img/brown.png"
+                    alt="Brown Rice"/>
+                    <img
+                    class="layer raw"
+                    src="img/raw.png"
+                    alt="Raw Salmon"/>
+                    <img
+                    class="layer cooked"
+                    src="img/cooked.png"
+                    alt="Grilled Salmon"/>
+                    <img
+                    class="layer avocado2"
+                    src="img/avocado2.png"
+                    alt="Avocado"/>
+                    <img
+                    class="layer tomato2"
+                    src="img/tomato2.png"
+                    alt="Cherry Tomato"/>
+                    <img class="layer kale" src="img/kale.png" alt="Kale"/>
+                    <img
+                    class="layer asparagus"
+                    src="img/asparagus.png"
+                    alt="Asparagus"/>
+                </div>
+                <h3>My Salmon Recipe</h3>
+                <p>SALMON LAB — EXPERIMENT 003</p>
+              </div>
+              <input class="reset" type="reset" value="RESET ↻"/>
+            </form>
+          </section>
+          <footer>Thank You!</footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

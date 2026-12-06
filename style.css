@@ -1,103 +1,853 @@
-@charset "UTF-8";
+* { margin:0; padding:0; box-sizing:border-box; }
 
-* {
-    margin: 0;
-    padding:0;
-    box-sizing: border-box;
+/* ---------------------------------- 공통 UI --------------------------------- */
+ul { 
+    list-style:none; 
 }
 
-body {
-    background-color: #AFC5FF;
-    position: relative;
-    min-height: 100vh;
+a { 
+    text-decoration:none; 
+    color:inherit; 
 }
 
-.title {
-    font-size: 60px;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 80px;
-    font-weight: 900;
-    white-space: nowrap;
-    text-align: center;
+body { 
+    background:#fff9ef; 
+    color:#252525; 
+    font-family:Arial,sans-serif; 
 }
 
-.back img {
-    width: 480px;
-    height: auto;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+#wrap { 
+    width:100%; 
 }
 
-.salmon img {
-    width:350px;
-    height: auto;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+header { 
+    background:#F46B70; 
+    padding:40px 4%; 
+    min-height:190px; 
 }
 
-.fun img {
-    position: absolute;
-    top: 28%;
-    left: 40%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 200px;
-    height: auto;
+h1 { 
+    font-size:clamp(36px,5.5vw,92px); 
+    font-weight:900; 
+    line-height:1.1; 
 }
 
-.board img {
-    position: absolute;
-    top: 54%;
-    left: 30%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 260px;
-    height: auto;
+header p { 
+    margin-top:15px; 
+    font-size:16px; 
+    letter-spacing:1px; 
 }
 
-.triangle img {
-    position: absolute;
-    top: 65%;
-    left: 63%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 300px;
-    height: auto;
+header input { 
+    width:25%; 
+    font:inherit; 
+    font-size:.55em; 
+    background:#fff9ef; 
+    border:1px solid #252525; 
+    padding:8px; }
+
+#container {
+     display:flex;
+      align-items:stretch;
+     }
+
+#snb { 
+    width:19.4%; 
+    background:#B5BFF4; 
+    padding:36px 2%; 
+    flex-shrink:0; 
 }
 
-.glasses img {
-    position: absolute;
-    top: 50%;
-    right:16%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 200px;
-    height: auto;
+#snb ul { 
+    position:sticky; 
+    top:24px; }
+
+#snb li { 
+    margin-bottom:12px; 
 }
 
-.start img {
-    position: absolute;
-    top: 90%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 350px;
-    height: auto;
-    cursor: pointer;
+#snb a { 
+    display:block; 
+    background:#fff9ef; 
+    padding:17px 8px; 
+    text-align:center; 
+    font-weight:bold; 
+    border-radius:4px; 
 }
 
-.flask img {
-    position: absolute;
-    top: 73%;
-    left: 36%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 220px;
-    height: auto;
+#snb a.active,#snb a:hover { 
+    background:#F46B70; 
 }
+
+#content { 
+    width:80.6%; 
+    min-width:0; 
+    padding:36px 4%; 
+}
+
+section { 
+    margin-bottom:55px; 
+}
+
+h2 { 
+    font-size:clamp(20px,2.3vw,36px); 
+    margin-bottom:24px; 
+}
+h3 { 
+    font-size:40px; 
+    margin-bottom:25px; 
+}
+
+p { 
+    line-height:1.65; 
+}
+
+html {
+    scroll-behavior:smooth;
+}
+/* ---------- 공통 UI ---------- */
+
+
+/* ------------------------------------- 콘텐츠 1 : What a Salmon Lab! ---------------------------------- */
+/* ---------------------- 1-1. INTRODUCTION ---------------------- */
+.intro { 
+    display:flex; 
+    align-items:center; 
+    gap:5%; 
+    min-height:350px; }
+    
+.intro>img { 
+    width:49%; 
+}
+
+.board { 
+    position:relative; 
+    width:50%; 
+    background:#F46B70; 
+    padding:18px; 
+    border-radius:12px; 
+}
+
+.clip { 
+    position:absolute; 
+    top:-14px; 
+    left:35%; 
+    width:30%; 
+    height:35px; 
+    background:#8e9ee1; 
+    border:2px solid #333; 
+    border-radius:7px; 
+}
+.paper { 
+    background:white; 
+    padding:35px 24px; 
+    min-height:380px; 
+    display:flex;
+    flex-direction:column;
+}
+
+/* 연어 선호도 질문 */
+
+.salmon-question {
+    margin-top:40px;
+    text-align:center;
+}
+
+.answer-buttons {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:auto;
+    padding-top:30px;
+    padding-bottom:15px;
+    flex-wrap:wrap;
+}
+
+/* 버튼 공통 디자인 */
+
+.answer {
+    display:inline-block;
+    padding:12px 20px;
+    border:3px solid #252525;
+    border-radius:30px;
+    box-shadow:0 5px 0 #252525;
+    font-size:16px;
+    font-weight:bold;
+    text-align:center;
+    transition:0.2s;
+}
+
+/* 좋아요 버튼 */
+
+.answer.yes {
+    background:#FFF078;
+}
+
+/* 관심 없어요 버튼 */
+
+.answer.no {
+    background:#B5BFF4;
+}
+
+/* 마우스를 올렸을 때 */
+
+.answer:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 0 #252525;
+}
+
+/* 버튼을 눌렀을 때 */
+
+.answer:active {
+    transform:translateY(5px);
+    box-shadow:none;
+}
+
+/* ---------- 연어 연구소 경고창 ---------- */
+
+.lab-alert {
+    display:none;
+    position:absolute;
+    top:calc(100% + 10px);
+    left:20%;
+    width:60%;
+    background:#FFF078;
+    border:3px solid #252525;
+    border-radius:12px;
+    padding:12px;
+    box-shadow:0 5px 0 #252525;
+    z-index:5;
+}
+
+.lab-alert h3 {
+    font-size:18px;
+}
+
+.lab-alert p {
+    font-size:14px;
+}
+
+/* 경고창 활성화 */
+
+.lab-alert:target {
+    display:block;
+    animation:alertShow 0.3s ease;
+}
+
+/* 경고창 위쪽 말풍선 꼬리 */
+
+.lab-alert::before {
+    content:"";
+    position:absolute;
+    top:-12px;
+    left:50%;
+    width:20px;
+    height:20px;
+    background:#FFF078;
+    border-top:3px solid #252525;
+    border-left:3px solid #252525;
+    transform:rotate(45deg);
+}
+
+/* 닫기 버튼 */
+
+.alert-close {
+    position:absolute;
+    top:8px;
+    right:15px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* 다시 구경하기 버튼 */
+
+.alert-btn {
+    display:block;
+    background:#252525;
+    color:white;
+    border-radius:30px;
+    padding:12px;
+    margin-top:20px;
+    text-align:center;
+    font-weight:bold;
+}
+
+/* 경고창 등장 모션 */
+
+@keyframes alertShow {
+    from {
+        opacity:0;
+        transform:translateY(-15px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ---------------------- 1-1. INTRODUCTION ---------------------- */
+
+
+/* ---------------------- 1-2. HABITAT ---------------------- */
+.steps {
+    display:flex; 
+    align-items:center; 
+    gap:12px; }
+
+.step,.guide { 
+    flex:1; 
+    min-width:0; 
+    background:#B5BFF4; 
+    border-radius:8px; 
+    text-align:center; 
+    overflow:hidden; 
+}
+
+.step img { 
+    display:block; 
+    width:100%; 
+}
+
+.step strong { 
+    display:block; 
+    padding:12px; 
+}
+
+.arrow { color:#F46B70; 
+    font-size:38px; 
+    font-weight:bold; 
+}
+
+.desc { 
+    background:#f9ded9; 
+    padding:20px; 
+    margin-top:20px; 
+    border-radius:6px; 
+}
+
+#habitat {
+    scroll-margin-top:40px;
+}
+/* ---------------------- 1-2. HABITAT ---------------------- */
+
+
+/* ---------------------- 1-3. GLOBAL ---------------------- */
+.map {
+    position:relative; 
+    margin:30px 0; 
+}
+
+.map>img { 
+    display:block; 
+    width:100%; 
+}
+
+.pin { 
+    position:absolute; 
+    transform:translate(-50%,-50%); 
+    background:#F46B70; 
+    color:white; 
+    border:0; 
+    border-radius:50% 50% 50% 0; 
+    width:28px; 
+    height:28px; 
+    cursor:pointer; 
+}
+
+.pin span { 
+    display:none; 
+    position:absolute; 
+    bottom:110%; 
+    left:50%; 
+    transform:translateX(-50%); 
+    background:#F46B70; 
+    color:#252525; 
+    padding:8px 15px; 
+    border-radius:5px; 
+    font-weight:bold; 
+}
+
+.pin:hover span,.pin:focus span { 
+    display:block; 
+}
+
+.note { 
+    font-size:20px; 
+    color:#555; 
+}
+/* ---------------------- 1-3. GLOBAL ---------------------- */
+
+
+
+/* ---------------------- 1-4. NEXT ---------------------- */
+.next {
+    display:block; 
+    width:max-content; 
+    margin:240px 0 0 auto; 
+    padding:12px 28px; 
+    border-radius:30px; 
+    background:#F46B70; 
+    font-weight:bold; 
+}
+
+.next:hover { 
+    background:#B5BFF4; 
+}
+/* ---------------------- 1-4. NEXT ---------------------- */
+
+
+
+/* ---------- Lab 콘텐츠 간 여백 ---------- */
+
+.lab section {
+    margin-bottom:200px;
+}
+
+/* ---------- Lab 콘텐츠 간 여백 ---------- */
+
+
+/* ------------------------------------ 콘텐츠 2 : Salmon Food? ---------------------------------- */
+.food-section { 
+    margin-bottom:65px; 
+}
+
+.slide-box { 
+    position:relative; 
+}
+
+.choice { 
+    position:absolute; 
+    opacity:0; 
+}
+
+.slide-window { 
+    overflow:hidden; 
+}
+
+.slide-track { 
+    display:flex; 
+    transition:transform .4s; 
+}
+
+.slide-track li { 
+    width:25%; 
+    flex-shrink:0; 
+    padding:6px; 
+}
+
+.slide-track a { 
+    display:block; 
+    border:1px solid #d4c9bd; 
+    padding:10px; 
+    border-radius:8px; 
+    text-align:center; 
+}
+.slide-track a:hover { 
+    background:#f9ded9; 
+}
+.slide-track img { 
+    display:block; 
+    width:100%; 
+    aspect-ratio:1/1; 
+    object-fit:cover; 
+    border-radius:5px; 
+}
+
+.slide-track strong,.slide-track span 
+{ display:block; 
+  margin-top:10px; 
+}
+
+.slide-track span { 
+    font-size:13px; 
+}
+
+.arrows { 
+    display:none; 
+    justify-content:space-between; 
+    align-items:center; 
+    margin-bottom:12px; 
+}
+
+.arrows label { 
+    font-size:32px; 
+    cursor:pointer; 
+    padding:0 14px; 
+    background:#B5BFF4; 
+    border-radius:5px; 
+}
+
+.modal { 
+    display:none; 
+    position:fixed; 
+    top:0; 
+    left:0; 
+    width:100%; 
+    height:100%; 
+    background:rgba(0,0,0,.65); 
+    z-index:10; 
+    align-items:center; 
+    justify-content:center; 
+}
+
+.modal:target {
+     display:flex; 
+    }
+
+.modal-content { 
+    position:relative; 
+    display:flex; 
+    gap:30px; 
+    width:75%; 
+    max-width:850px; 
+    padding:40px; 
+    background:#fff9ef; 
+    border-radius:8px; 
+    max-height:90vh; 
+    overflow:auto; 
+}
+
+.modal-content img { 
+    width:42%; 
+    object-fit:contain; 
+}
+
+.modal-content h3 { 
+    margin-top:20px; 
+    font-size:18px; }
+
+.close-btn { 
+    position:absolute; 
+    top:5px; 
+    right:15px; 
+    font-size:32px; 
+}
+
+/* ------------------------------------ 콘텐츠 2 : Salmon Food? ---------------------------------- */
+
+
+/* ------------------------------------ 콘텐츠 3 : Let's Make Salmon! ---------------------------- */
+.guide { 
+    padding:25px 10px; 
+}
+
+.guide strong { 
+    font-size:48px; 
+    color:#F46B70; 
+}
+
+.make-box { 
+    position:relative; 
+}
+
+.options { 
+    display:grid; 
+    grid-template-columns:repeat(2,1fr); 
+    gap:30px; 
+    margin-bottom:30px; 
+}
+
+.option-group h3 { 
+    font-size:20px; 
+}
+
+.option-group label { 
+    display:inline-block; 
+    margin:5px 14px 5px 0; 
+    cursor:pointer; 
+}
+
+.check { 
+    display:inline-block; 
+    width:17px; 
+    height:17px; 
+    border:1px solid #252525;
+    vertical-align:middle; 
+    margin-right:6px; 
+    border-radius:50%; 
+}
+
+.option-group:last-child .check { 
+    border-radius:3px; 
+}
+
+.preview { 
+    background:#B5BFF4; 
+    border-radius:8px; 
+    padding:25px; 
+    text-align:center; 
+}
+
+.dish { 
+    position:relative; 
+    width:65%; 
+    max-width:520px; 
+    aspect-ratio:1/1; 
+    margin:auto; 
+}
+
+.bowl-shape,.plate-shape { 
+    display:none; 
+    position:absolute; 
+    inset:5%; 
+    border-radius:50%; 
+    background:#f7e7d5; 
+    border:24px solid #F46B70; 
+    box-shadow:0 12px 0 #939ed4; 
+}
+
+.plate-shape { 
+    border:24px solid #fff9ef; 
+}
+
+.layer { 
+    display:none; 
+    position:absolute; 
+    top:0; 
+    left:0; 
+    width:100%; 
+}
+
+.reset { 
+    display:block; 
+    margin:20px auto; 
+    padding:10px 25px; 
+    background:#F46B70; 
+    border:0; 
+    border-radius:20px; 
+    cursor:pointer; 
+    font-weight:bold; 
+}
+
+.how-to-use {
+    margin-bottom: 180px;
+}
+/* ------------------------------------- 콘텐츠 3 : Let's Make Salmon! ------------------------ */
+
+
+/* ---------------------------------------- 푸터 ------------------------------------- */
+footer { 
+    text-align:center; 
+    font-size:48px; 
+    font-weight:bold; 
+    padding:35px; 
+    background:#F46B70; 
+}
+
+@media screen and (max-width:750px) {
+     header { 
+        min-height:0; 
+    } 
+
+#snb { 
+    width:24%; 
+    padding:20px 5px; 
+} 
+
+#content { 
+    width:76%; 
+    padding:20px 3%; 
+} 
+
+.intro { 
+    flex-direction:column; 
+} 
+
+.intro>img,.board { 
+    width:100%; 
+} 
+
+.options { 
+    grid-template-columns:1fr; 
+} 
+
+.modal-content { 
+    flex-direction:column; 
+} 
+
+.modal-content img { 
+    width:100%; 
+} 
+
+.slide-track strong { 
+    font-size:12px; 
+} 
+
+.dish { width:95%; } 
+}
+
+
+/* ---------- 콘텐츠 2 : 슬라이드 인터랙션 ---------- */
+#raw-slide0:checked ~ .slide-controls .a0 { 
+    display:flex; 
+}
+
+#raw-slide0:checked ~ .slide-window .slide-track { 
+    transform:translateX(-0%); 
+}
+
+#raw-slide1:checked ~ .slide-controls .a1 { 
+    display:flex; 
+}
+
+#raw-slide1:checked ~ .slide-window .slide-track { 
+    transform:translateX(-25%); 
+}
+
+#raw-slide2:checked ~ .slide-controls .a2 { 
+    display:flex; 
+}
+
+#raw-slide2:checked ~ .slide-window .slide-track { 
+    transform:translateX(-50%); 
+}
+
+#heat-slide0:checked ~ .slide-controls .a0 { 
+    display:flex; 
+}
+
+#heat-slide0:checked ~ .slide-window .slide-track { 
+    transform:translateX(-0%); 
+}
+
+#heat-slide1:checked ~ .slide-controls .a1 { 
+    display:flex; 
+}
+
+#heat-slide1:checked ~ .slide-window .slide-track { 
+    transform:translateX(-25%); 
+}
+
+#heat-slide2:checked ~ .slide-controls .a2 { 
+    display:flex; 
+}
+
+#heat-slide2:checked ~ .slide-window .slide-track { 
+    transform:translateX(-50%); 
+}
+
+/* ---------- 콘텐츠 2 : 슬라이드 인터랙션 ---------- */
+
+
+/* ---------- 콘텐츠 3 : 플레이팅 인터랙션 ---------- */
+#bowl:checked ~ .options label[for="bowl"] .check { 
+    background:#F46B70; 
+}
+
+#bowl:focus ~ .options label[for="bowl"] { 
+    outline:2px solid #252525; 
+}
+#bowl:checked ~ .preview .bowl-shape { 
+    display:block; 
+}
+
+#plate:checked ~ .options label[for="plate"] .check { 
+    background:#F46B70; 
+}
+
+#plate:focus ~ .options label[for="plate"] { 
+    outline:2px solid #252525; 
+}
+
+#plate:checked ~ .preview .plate-shape { 
+    display:block; 
+}
+
+#white:checked ~ .options label[for="white"] .check { 
+    background:#F46B70; 
+}
+
+#white:focus ~ .options label[for="white"] { 
+    outline:2px solid #252525; 
+}
+
+#white:checked ~ .preview .white { 
+    display:block; 
+}
+
+#brown:checked ~ .options label[for="brown"] .check { 
+    background:#F46B70; 
+}
+
+#brown:focus ~ .options label[for="brown"] { 
+    outline:2px solid #252525; 
+}
+
+#brown:checked ~ .preview .brown { 
+    display:block; 
+}
+
+#raw:checked ~ .options label[for="raw"] .check { 
+    background:#F46B70; 
+}
+
+#raw:focus ~ .options label[for="raw"] { 
+    outline:2px solid #252525; 
+}
+
+#raw:checked ~ .preview .raw { 
+    display:block; 
+}
+
+#cooked:checked ~ .options label[for="cooked"] .check { 
+    background:#F46B70; 
+}
+
+#cooked:focus ~ .options label[for="cooked"] { 
+    outline:2px solid #252525; 
+}
+
+#cooked:checked ~ .preview .cooked { 
+    display:block; 
+}
+
+#avocado2:checked ~ .options label[for="avocado2"] .check { 
+    background:#F46B70; 
+}
+
+#avocado2:focus ~ .options label[for="avocado2"] { 
+    outline:2px solid #252525; 
+}
+
+#avocado2:checked ~ .preview .avocado2 { 
+    display:block; 
+}
+
+#tomato2:checked ~ .options label[for="tomato2"] .check { 
+    background:#F46B70; 
+}
+
+#tomato2:focus ~ .options label[for="tomato2"] { 
+    outline:2px solid #252525; 
+}
+
+#tomato2:checked ~ .preview .tomato2 { 
+    display:block; 
+}
+
+#kale:checked ~ .options label[for="kale"] .check { 
+    background:#F46B70; 
+} 
+
+#kale:focus ~ .options label[for="kale"] { 
+    outline:2px solid #252525; 
+} 
+
+#kale:checked ~ .preview .kale { 
+    display:block; 
+} 
+
+#asparagus:checked ~ .options label[for="asparagus"] .check { 
+    background:#F46B70;  
+
+}
+#asparagus:focus ~ .options label[for="asparagus"] { 
+    outline:2px solid #252525; 
+} 
+
+#asparagus:checked ~ .preview .asparagus { 
+    display:block; 
+} 
+
+/* -------------------------------------------- 콘텐츠 3 : 플레이팅 인터랙션 --------------------------- */
