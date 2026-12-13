@@ -10,7 +10,12 @@
     <!-- ---------- 공통 UI ---------- -->
     <div id="wrap">
       <header>
-        <h1>What a Salmon Lab!</h1>
+        <h1 class="wave-title" aria-label="What a Salmon Lab!">
+    <span style="--i:0">W</span><span style="--i:1">h</span><span style="--i:2">a</span><span style="--i:3">t</span>
+    <span style="--i:4">a</span>
+    <span style="--i:5">S</span><span style="--i:6">a</span><span style="--i:7">l</span><span style="--i:8">m</span><span style="--i:9">o</span><span style="--i:10">n</span>
+    <span style="--i:11">L</span><span style="--i:12">a</span><span style="--i:13">b</span><span style="--i:14">!</span>
+</h1>
         <p>WELCOME TO OUR LABORATORY · 연어 실험실에 온 걸 환영합니다!</p>
       </header>
 
@@ -29,7 +34,7 @@
           <section id="intro">
             <h2>01. INTRODUCTION</h2>
             <div class="intro">
-              <img src="img/intro.png" alt="연어 일러스트" />
+              <img src="img/Salmon_img.png" alt="연어 일러스트" />
               <div class="board">
                 <div class="clip"></div>
                 <div class="paper">
@@ -43,13 +48,14 @@
                     작고 귀여운 연구소입니다. 한 번 경험해보시겠어요?
                   </p>
                   <div class="answer-buttons">
-                    <a href="#habitat" class="answer yes">좋아요! →</a>
-                    <a href="#salmon-alert" class="answer no"
-                      >별로 관심 없어요</a
-                    >
+                    <a href="#habitat" class="answer yes">좋아요!</a>
+                    <a href="#salmon-alert" class="answer no">별로 관심 없어요</a>
+
                     <!-- 연어 연구소 경고창 -->
 
                     <div id="salmon-alert" class="lab-alert">
+                       <div class="alert-content">
+
                       <a href="#intro" class="alert-close">×</a>
 
                       <h3>⚠ WAIT A MINUTE!</h3>
@@ -62,6 +68,7 @@
                       <a href="#habitat" class="alert-btn">
                         한 번 구경해 볼게요! →
                       </a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -74,18 +81,25 @@
           <section id="habitat">
             <h2>02. SALMON JOURNEY</h2>
             <div class="steps">
-              <div class="step">
-                <img src="img/hab_egg.png" alt="" /><strong>EGG</strong>
-              </div>
-              <span class="arrow">→</span>
-              <div class="step">
-                <img src="img/hab_ocean.png" alt="" /><strong>OCEAN</strong>
-              </div>
-              <span class="arrow">→</span>
-              <div class="step">
-                <img src="img/hab_river.png" alt="" /><strong>RIVER</strong>
-              </div>
-            </div>
+    <div class="step" data-file="RECORD — 01">
+        <img src="img/Salmon_egg2.png" alt="연어알"/>
+        <strong>EGG</strong>
+    </div>
+
+    <span class="arrow">→</span>
+
+    <div class="step" data-file="RECORD — 02">
+        <img src="img/Salmon_sea.png" alt="바다 위 연어"/>
+        <strong>OCEAN</strong>
+    </div>
+
+    <span class="arrow">→</span>
+
+    <div class="step" data-file="RECORD — 03">
+        <img src="img/Salmon_river.png" alt="강 위 연어"/>
+        <strong>RIVER</strong>
+    </div>
+</div>
             <p class="desc">
               차가운 강에서 시작되는 연어의 여정. 민물에서 태어난 연어는 드넓은
               바다로 이동해 성장합니다. 그리고 번식기가 되면 자신이 태어난
@@ -103,36 +117,36 @@
               확인해 보세요.
             </p>
             <div class="map">
-              <img src="img/map.png" alt="세계지도 모식도" />
-              <button class="pin" style="left: 15%; top: 27%" aria-label="USA">
-                ●<span>USA</span>
-              </button>
-              <button
-                class="pin"
-                style="left: 26%; top: 76%"
-                aria-label="CHILE"
-              >
-                ●<span>CHILE</span>
-              </button>
-              <button
-                class="pin"
-                style="left: 48%; top: 20%"
-                aria-label="NORWAY"
-              >
-                ●<span>NORWAY</span>
-              </button>
-              <button
-                class="pin"
-                style="left: 83%; top: 38%"
-                aria-label="JAPAN"
-              >
-                ●<span>JAPAN</span>
-              </button>
-            </div>
+  <img src="img/map.png" alt="세계지도"/>
+
+  <button class="pin"
+    style="left: 21%; top: 36%"
+    aria-label="USA">
+    ●<span>USA · 710,000t</span>
+  </button>
+
+  <button class="pin"
+    style="left: 76%; top: 39%"
+    aria-label="CHINA">
+    ●<span>GREATER CHINA · 238,000t</span>
+  </button>
+
+  <button class="pin"
+    style="left: 51%; top: 29%"
+    aria-label="GERMANY">
+    ●<span>GERMANY · 202,000t</span>
+  </button>
+
+  <button class="pin"
+    style="left: 48%; top: 34%"
+    aria-label="FRANCE">
+    ●<span>FRANCE · 202,000t</span>
+  </button>
+</div>
             <p class="note">
-              연어는 전 세계에서 사랑받는 식재료입니다. 2024년 대서양 연어의 전
-              세계 소비량은 약 283만 톤으로, 유럽연합과 미국이 전체 소비량의 약
-              67.5%를 차지합니다.
+              연어는 전 세계에서 사랑받는 식재료입니다. 
+              2026년 발표된 대서양 연어 시장 자료에 따르면 미국이 가장 큰 소비시장을 형성하고 있으며, 
+              중화권과 독일, 프랑스 역시 주요 소비시장으로 나타납니다.
             </p>
             <a class="next" href="food.html">NEXT PAGE →</a>
           </section>

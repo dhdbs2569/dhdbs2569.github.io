@@ -30,7 +30,97 @@ h1 {
     font-size:clamp(36px,5.5vw,92px); 
     font-weight:900; 
     line-height:1.1; 
+    position: relative;
+    display: inline-block;
 }
+
+/* ---------- H1 물결 애니메이션 ---------- */
+
+.wave-title {
+    position: relative;
+    display: inline-block;
+}
+
+.wave-title span {
+    display: inline-block;
+    animation: titleWave 2.4s ease-in-out 1 both;
+    animation-delay: calc(var(--i) * 0.065s);
+}
+
+@keyframes titleWave {
+    0% {
+        opacity: 0.08;
+        transform: translateY(0);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translateY(-13px) rotate(-4deg);
+    }
+
+    30%, 100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- H1 호버 스캔 효과 ---------- */
+
+header h1::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    bottom: -7px;
+    left: -18%;
+    width: 18%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 240, 120, 0.45)
+    );
+    border-right: 2px solid #FFF078;
+    opacity: 0;
+    pointer-events: none;
+}
+
+header h1:not(:hover)::after {
+    animation: none;
+    opacity: 0;
+}
+
+header h1:hover::after {
+    animation: titleScan 1s ease-in-out 1;
+}
+
+@keyframes titleScan {
+    0% {
+        left: -18%;
+        opacity: 0;
+    }
+
+    10%, 85% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+header {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wave-title span,
+    header h1:hover::after {
+        animation: none;
+    }
+}
+
+
 
 header p { 
     margin-top:15px; 
@@ -73,10 +163,13 @@ header input {
     text-align:center; 
     font-weight:bold; 
     border-radius:4px; 
+    border:3px solid #252525;
+    box-shadow:0 5px 0 #252525;
+    transition:0.2s;
 }
 
 #snb a.active,#snb a:hover { 
-    background:#F46B70; 
+    background:#FFF078; 
 }
 
 #content { 
@@ -128,15 +221,44 @@ html {
     border-radius:12px; 
 }
 
-.clip { 
-    position:absolute; 
-    top:-14px; 
-    left:35%; 
-    width:30%; 
-    height:35px; 
-    background:#8e9ee1; 
-    border:2px solid #333; 
-    border-radius:7px; 
+.clip {
+    position: absolute;
+    top: -14px;
+    left: 35%;
+    width: 30%;
+    height: 25px;
+    background: #939ED4;
+    border: 2px solid #252525;
+    border-radius: 7px;
+    z-index: 1;
+}
+
+.clip::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 40px;
+    background: #939ED4;
+    border: 2px solid #252525;
+    border-radius: 8px 8px 0 0;
+}
+
+.clip::after {
+    content: "";
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    background: #fff9ef;
+    border: 10px solid #B5BFF4;
+    outline: 2px solid #252525;
+    border-radius: 50%;
+    box-sizing: border-box;
 }
 .paper { 
     background:white; 
@@ -205,84 +327,91 @@ html {
 
 /* ---------- 연어 연구소 경고창 ---------- */
 
+/* 모달 배경 */
+
 .lab-alert {
-    display:none;
-    position:absolute;
-    top:calc(100% + 10px);
-    left:20%;
-    width:60%;
-    background:#FFF078;
-    border:3px solid #252525;
-    border-radius:12px;
-    padding:12px;
-    box-shadow:0 5px 0 #252525;
-    z-index:5;
-}
-
-.lab-alert h3 {
-    font-size:18px;
-}
-
-.lab-alert p {
-    font-size:14px;
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
 }
 
 /* 경고창 활성화 */
 
 .lab-alert:target {
-    display:block;
-    animation:alertShow 0.3s ease;
+    display: flex;
 }
 
-/* 경고창 위쪽 말풍선 꼬리 */
+/* 모달 팝업 본체 */
 
-.lab-alert::before {
-    content:"";
-    position:absolute;
-    top:-12px;
-    left:50%;
-    width:20px;
-    height:20px;
-    background:#FFF078;
-    border-top:3px solid #252525;
-    border-left:3px solid #252525;
-    transform:rotate(45deg);
+.alert-content {
+    position: relative;
+    width: 85%;
+    max-width: 480px;
+    background: #FFF078;
+    border: 3px solid #252525;
+    border-radius: 12px;
+    padding: 45px 35px 35px;
+    box-shadow: 0 8px 0 #252525;
+    text-align: center;
+    animation: alertShow 0.3s ease;
+}
+
+.alert-content h3 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.alert-content p {
+    font-size: 16px;
+    line-height: 1.7;
 }
 
 /* 닫기 버튼 */
 
 .alert-close {
-    position:absolute;
-    top:8px;
-    right:15px;
-    font-size:28px;
-    font-weight:bold;
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
 }
 
 /* 다시 구경하기 버튼 */
 
 .alert-btn {
-    display:block;
-    background:#252525;
-    color:white;
-    border-radius:30px;
-    padding:12px;
-    margin-top:20px;
-    text-align:center;
-    font-weight:bold;
+    display: block;
+    background: #252525;
+    color: white;
+    border-radius: 30px;
+    padding: 12px;
+    margin-top: 25px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert-btn:hover {
+    background: #F46B70;
+    color: #252525;
 }
 
 /* 경고창 등장 모션 */
 
 @keyframes alertShow {
     from {
-        opacity:0;
-        transform:translateY(-15px);
+        opacity: 0;
+        transform: scale(0.9);
     }
 
     to {
-        opacity:1;
-        transform:translateY(0);
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
@@ -305,8 +434,10 @@ html {
 }
 
 .step img { 
-    display:block; 
-    width:100%; 
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
 }
 
 .step strong { 
@@ -315,7 +446,7 @@ html {
 }
 
 .arrow { color:#F46B70; 
-    font-size:38px; 
+    font-size:40px; 
     font-weight:bold; 
 }
 
@@ -324,6 +455,8 @@ html {
     padding:20px; 
     margin-top:20px; 
     border-radius:6px; 
+    font-size: 18px;
+word-break: keep-all;
 }
 
 #habitat {
@@ -345,7 +478,7 @@ html {
 
 .pin { 
     position:absolute; 
-    transform:translate(-50%,-50%); 
+    transform: translate(-50%, -50%) rotate(-45deg);
     background:#F46B70; 
     color:white; 
     border:0; 
@@ -358,18 +491,21 @@ html {
 .pin span { 
     display:none; 
     position:absolute; 
-    bottom:110%; 
-    left:50%; 
-    transform:translateX(-50%); 
+    bottom:140%; 
+    left:80%; 
+    transform: translateX(-50%) rotate(45deg);
     background:#F46B70; 
     color:#252525; 
     padding:8px 15px; 
     border-radius:5px; 
     font-weight:bold; 
+    white-space: nowrap;
+    
 }
 
 .pin:hover span,.pin:focus span { 
     display:block; 
+    z-index: 10;
 }
 
 .note { 
@@ -392,7 +528,7 @@ html {
 }
 
 .next:hover { 
-    background:#B5BFF4; 
+    background:#FFF078; 
 }
 /* ---------------------- 1-4. NEXT ---------------------- */
 
@@ -450,7 +586,7 @@ html {
     display:block; 
     width:100%; 
     aspect-ratio:1/1; 
-    object-fit:cover; 
+    object-fit:contain; 
     border-radius:5px; 
 }
 
@@ -476,6 +612,16 @@ html {
     padding:0 14px; 
     background:#B5BFF4; 
     border-radius:5px; 
+}
+
+/* 슬라이드 페이지 번호 */
+.arrows span {
+    background: #FFF078;
+    padding: 7px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
 .modal { 
@@ -524,17 +670,211 @@ html {
     font-size:32px; 
 }
 
+.recipe-steps {
+    padding-left: 24px;
+    margin-top: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+.recipe-steps li {
+    margin-bottom: 6px;
+}
+
+/* 연어 생애 관찰 기록 폴더 */
+
+#habitat .steps {
+    padding-top: 35px;
+    align-items: stretch;
+}
+
+#habitat .step {
+    position: relative;
+    overflow: visible;
+    border: 3px solid #252525;
+    border-radius: 0 8px 8px 8px;
+    box-shadow: 0 6px 0 #252525;
+}
+
+/* 파일 폴더 상단 탭 */
+
+#habitat .step::before {
+    content: attr(data-file);
+    position: absolute;
+    bottom: 100%;
+    left: -3px;
+    width: 130px;
+    height: 30px;
+    background: #B5BFF4;
+    border: 3px solid #252525;
+    border-bottom: none;
+    border-radius: 8px 15px 0 0;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 30px;
+    text-align: center;
+}
+
+#habitat .arrow {
+    align-self: center;
+}
+
+/* ---------- RAW & HEAT 애니메이션 ---------- */
+
+.raw-title span,
+.heat-title span {
+    display: inline-block;
+}
+
+/* RAW : 펄떡펄떡 */
+
+.raw-title:hover span {
+    animation: rawJump 0.65s ease-in-out 1;
+}
+
+@keyframes rawJump {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    25% {
+        transform: translateY(-15px) rotate(-12deg);
+    }
+    45% {
+        transform: translateY(0) rotate(8deg);
+    }
+    65% {
+        transform: translateY(-8px) rotate(-6deg);
+    }
+    85% {
+        transform: translateY(0) rotate(3deg);
+    }
+}
+
+/* HEAT : 일렁이는 열기 */
+
+.heat-title:hover span {
+    animation: heatSizzle 0.85s ease-in-out infinite;
+    color: #E95C45;
+    text-shadow: 0 -3px 7px #FFAE55;
+}
+
+@keyframes heatSizzle {
+    0%, 100% {
+        transform: translateY(0) scaleY(1) skewX(0);
+    }
+    25% {
+        transform: translateY(-4px) scaleY(1.08) skewX(-3deg);
+    }
+    50% {
+        transform: translateY(2px) scaleY(0.96) skewX(0);
+    }
+    75% {
+        transform: translateY(-3px) scaleY(1.04) skewX(3deg);
+    }
+}
+
+
 /* ------------------------------------ 콘텐츠 2 : Salmon Food? ---------------------------------- */
 
 
 /* ------------------------------------ 콘텐츠 3 : Let's Make Salmon! ---------------------------- */
-.guide { 
-    padding:25px 10px; 
+/* 실험 매뉴얼 파일 폴더 */
+
+.how-to-use .steps {
+    padding-top: 35px;
+    align-items: stretch;
 }
 
-.guide strong { 
-    font-size:48px; 
-    color:#F46B70; 
+.how-to-use .guide {
+    position: relative;
+    overflow: visible;
+    padding: 18px 15px 25px;
+    background: #B5BFF4;
+    border: 3px solid #252525;
+    border-radius: 0 8px 8px 8px;
+    box-shadow: 0 6px 0 #252525;
+}
+
+/* 파일 폴더 상단 탭 */
+
+.how-to-use .guide::before {
+    content: attr(data-file);
+    position: absolute;
+    bottom: 100%;
+    left: -3px;
+    width: 110px;
+    height: 30px;
+    background: #B5BFF4;
+    border: 3px solid #252525;
+    border-bottom: none;
+    border-radius: 8px 15px 0 0;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 30px;
+    text-align: center;
+}
+
+/* 연구소 프로토콜 */
+
+.protocol {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: left;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #252525;
+}
+
+/* 단계별 숫자 */
+
+.how-to-use .guide strong {
+    display: block;
+    font-size: 48px;
+    font-weight: 900;
+    color: #F46B70;
+    line-height: 1.2;
+}
+
+/* 단계별 영문 제목 */
+
+.guide-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 8px 0;
+}
+
+/* 한글 설명 */
+
+.how-to-use .guide p {
+    font-size: 16px;
+    word-break: keep-all;
+}
+
+/* 화살표 중앙 정렬 */
+
+.how-to-use .arrow {
+    align-self: center;
+}
+
+/* 연구소 지침서 */
+
+.lab-instruction {
+    margin-top: 30px;
+}
+
+.lab-instruction strong {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.lab-instruction p {
+    font-size: 18px;
 }
 
 .make-box { 
@@ -623,16 +963,132 @@ html {
 .how-to-use {
     margin-bottom: 180px;
 }
+
+/* 생연어 */
+.layer.raw {
+    width:100%; 
+    top:-2%;
+    left:0%;
+    z-index:3;
+}
+
+/* 익힌 연어 */
+.layer.cooked {
+    width:90%;
+    top:25%;
+    left:5%;
+    z-index:3;
+}
+
+.layer.avocado2 {
+    width: 60%;
+    top: 22%;
+    left: 8%;
+    z-index:2;
+}
+
+.layer.tomato2 {
+    width: 40%;
+    top: 45%;
+    left: 47%;
+    z-index:3;
+}
+
+.layer.kale {
+    width: 40%;
+    top: 35%;
+    left: 5%;
+    z-index:2;
+}
+
+.layer.greenbean {
+    width: 38%;
+    top: 55%;
+    left: 26%;
+    z-index:3;
+}
+
+#none:checked ~ .options label[for="none"] .check {
+    background: #F46B70;
+}
+
+#none:focus ~ .options label[for="none"] {
+    outline: 2px solid #252525;
+}
+
+/* 밥 없음 선택 */
+
+#no-rice:checked ~ .options label[for="no-rice"] .check {
+    background: #F46B70;
+}
+
+#no-rice:focus ~ .options label[for="no-rice"] {
+    outline: 2px solid #252525;
+}
 /* ------------------------------------- 콘텐츠 3 : Let's Make Salmon! ------------------------ */
 
 
 /* ---------------------------------------- 푸터 ------------------------------------- */
-footer { 
-    text-align:center; 
-    font-size:48px; 
-    font-weight:bold; 
-    padding:35px; 
-    background:#F46B70; 
+footer {
+    text-align: center;
+    margin-top: 150px;
+    padding: 50px 20px;
+}
+
+.lab-stamp {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 35px;
+    border: 8px double #F46B70;
+    border-radius: 8px;
+    color: #F46B70;
+    transform: rotate(-8deg);
+}
+
+/* 실험 완료 도장 애니메이션 */
+
+.lab-stamp:hover {
+    animation: stampHit 0.55s ease-out;
+}
+
+@keyframes stampHit {
+    0% {
+        transform: rotate(-8deg) scale(1.35) translateY(-22px);
+        opacity: 0.3;
+    }
+
+    35% {
+        transform: rotate(-8deg) scale(0.94);
+        opacity: 1;
+    }
+
+    48% {
+        transform: rotate(-10deg) scale(1.03);
+    }
+
+    60% {
+        transform: rotate(-6deg) scale(0.99);
+    }
+
+    75% {
+        transform: rotate(-9deg);
+    }
+
+    100% {
+        transform: rotate(-8deg) scale(1);
+    }
+}
+
+.lab-stamp strong {
+    font-size: 48px;
+    font-weight: 900;
+}
+
+.lab-stamp span {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 @media screen and (max-width:750px) {
@@ -838,16 +1294,45 @@ footer {
     display:block; 
 } 
 
-#asparagus:checked ~ .options label[for="asparagus"] .check { 
+#greenbean:checked ~ .options label[for="greenbean"] .check { 
     background:#F46B70;  
 
 }
-#asparagus:focus ~ .options label[for="asparagus"] { 
+#greenbean:focus ~ .options label[for="greenbean"] { 
     outline:2px solid #252525; 
 } 
 
-#asparagus:checked ~ .preview .asparagus { 
+#greenbean:checked ~ .preview .greenbean { 
     display:block; 
 } 
 
+.recipe-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.recipe-name {
+    width: 40%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px dashed #252525;
+    font: inherit;
+    color: #252525;
+    text-align: center;
+    outline: none;
+}
+
+.recipe-name::placeholder {
+    color: #252525;
+    opacity: 1;
+}
+
+.recipe-name:focus {
+    border-bottom: 2px solid #252525;
+}
 /* -------------------------------------------- 콘텐츠 3 : 플레이팅 인터랙션 --------------------------- */
